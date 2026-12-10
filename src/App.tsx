@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import './App.css'
 import cityscape from './assests/f996d0b61a1f447e69d2501a01940119aa42e5dd.png'
 import masteryIllustration from './assests/cuate.png'
 import heroHouse from './assests/Header image.png'
+import heroGlow from './assests/Ellipse 190.png'
 import automotiveSeoIcon from './assests/Group 117.png'
 import ppcIcon from './assests/Group 117 (1).png'
 import socialIcon from './assests/Group 117 (2).png'
@@ -13,10 +15,25 @@ import videoMarketingIcon from './assests/Group 117 (7).png'
 import osumareLogo from './assests/Osumare Logo-01 (2) 4.png'
 import insightIllustration from './assests/rafiki.png'
 import conversionIllustrationSprite from './assests/Real Estate.png'
+import peaceBlueGlow from './assests/Ellipse 193.png'
+import peaceCoralGlow from './assests/Ellipse 192.png'
 import ctaOptimizationIcon from './assests/icon9.png'
 import landingPageIcon from './assests/icon (4).png'
 import socialProofIcon from './assests/icon (5).png'
 import mobileExperienceIcon from './assests/icon (6).png'
+import testimonialVideo from './assests/Video.png'
+import testimonialAvatar from './assests/Avatar of team.png'
+import quoteMark from './assests/Symbol.png'
+import previousArrow from './assests/scroll buttion.png'
+import nextArrow from './assests/scroll buttion (1).png'
+import socialX from './assests/pinterest-fill.png'
+import socialFacebook from './assests/pinterest-fill (1).png'
+import socialYouTube from './assests/pinterest-fill (2).png'
+import socialPinterest from './assests/pinterest-fill (3).png'
+import socialWhatsApp from './assests/whatsapp-fill.png'
+import socialInstagram from './assests/whatsapp-fill (1).png'
+import emailIcon from './assests/Vector (1).png'
+import phoneIcon from './assests/Vector.png'
 
 const services = [
   {
@@ -120,7 +137,59 @@ const conversionBenefits = [
   },
 ]
 
+const expertiseHighlights = [
+  {
+    title: 'Effective CTAs',
+    description:
+      'See how our strategic CTAs drove a significant increase in property inquiries and accelerated sales for a real estate agency.',
+    icon: ctaOptimizationIcon,
+  },
+  {
+    title: 'Conversion-Optimized Landing Pages',
+    description:
+      'Explore a case study where our landing page optimization increased property lead conversion rates by 30%.',
+    icon: landingPageIcon,
+  },
+  {
+    title: 'Trust Building with Social Proof',
+    description:
+      'Discover how leveraging client testimonials boosted buyer confidence, leading to higher conversion rates for a property development project.',
+    icon: socialProofIcon,
+  },
+  {
+    title: 'Mobile-First Success:',
+    description:
+      'Learn how our mobile-responsive design approach resulted in a 25% increase in inquiries from mobile users for a real estate agency.',
+    icon: mobileExperienceIcon,
+  },
+]
+
+const faqQuestion = '3. How does Osumare measure campaign success?'
+const faqAnswer =
+  'We believe in measurable results. Our data-driven approach means that every campaign’s performance is tracked, analyzed, and refined for optimal outcomes. We provide regular reports that detail key metrics, giving you clear insights into how our strategies are driving growth for your brand.'
+
+const footerMenu = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#digital-mastery' },
+  { label: 'Services', href: '#services' },
+  { label: 'Work', href: '#property-conversions' },
+  { label: 'Blog', href: '#real-estate-insights' },
+  { label: 'Career', href: 'mailto:hello@osumare.in?subject=Careers' },
+]
+
+const footerSocials = [
+  { label: 'X', icon: socialX },
+  { label: 'Facebook', icon: socialFacebook },
+  { label: 'YouTube', icon: socialYouTube },
+  { label: 'Pinterest', icon: socialPinterest },
+  { label: 'WhatsApp', icon: socialWhatsApp },
+  { label: 'Instagram', icon: socialInstagram },
+]
+
 function App() {
+  const [openFaq, setOpenFaq] = useState<number | null>(2)
+  const [contactSubmitted, setContactSubmitted] = useState(false)
+
   return (
     <main className="landing-page">
       <header className="site-header">
@@ -135,6 +204,7 @@ function App() {
 
       <section className="hero" id="home" aria-labelledby="hero-title">
         <div className="hero__grid" aria-hidden="true" />
+        <img className="hero__glow" src={heroGlow} alt="" />
         <img className="hero__cityscape" src={cityscape} alt="" />
 
         <div className="hero__content" data-enter>
@@ -307,6 +377,250 @@ function App() {
           ))}
         </div>
       </section>
+
+      <section
+        className="expertise-highlights"
+        aria-labelledby="expertise-highlights-title"
+      >
+        <h2 id="expertise-highlights-title">Our Expertise in Action</h2>
+        <div className="expertise-highlights__grid">
+          {expertiseHighlights.map((highlight) => (
+            <article className="expertise-highlight" key={highlight.title}>
+              <img src={highlight.icon} alt="" />
+              <h3>{highlight.title}</h3>
+              <p>{highlight.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="peace-section" aria-labelledby="peace-title">
+        <img className="peace-section__glow-blue" src={peaceBlueGlow} alt="" />
+        <img className="peace-section__glow-coral" src={peaceCoralGlow} alt="" />
+
+        <div className="peace-section__content">
+          <h2 id="peace-title">Your Peace of Mind</h2>
+          <p>
+            Through our conversion-focused strategies, we ensure that property
+            seekers are not just visitors, but engaged prospects ready to make
+            their next move in the real estate market.
+          </p>
+          <a className="primary-button peace-section__button" href="mailto:hello@osumare.in">
+            Get started
+          </a>
+        </div>
+
+        <header className="partners-preview">
+          <h2>What Our Pharma Partners Say</h2>
+          <p>Driving Transformations, One Brand at a Time</p>
+        </header>
+      </section>
+
+      <section className="testimonial-section" aria-label="Client testimonial">
+        <article className="testimonial-card">
+          <div className="testimonial-card__video">
+            <img
+              src={testimonialVideo}
+              alt="Tabish Khan sharing a video testimonial"
+            />
+          </div>
+
+          <div className="testimonial-card__content">
+            <div className="testimonial-card__byline">
+              <img src={testimonialAvatar} alt="" />
+              <strong>Tabish khan</strong>
+              <img className="testimonial-card__quote" src={quoteMark} alt="" />
+            </div>
+            <p>
+              Osumare&apos;s expertise in pharma marketing is unparalleled. Their
+              strategies helped us navigate complex regulations while driving
+              remarkable growth.
+            </p>
+          </div>
+        </article>
+
+        <div className="testimonial-controls" aria-hidden="true">
+          <img src={previousArrow} alt="" />
+          <img src={nextArrow} alt="" />
+        </div>
+      </section>
+
+      <section className="faq-section" id="faq" aria-labelledby="faq-title">
+        <header className="faq-section__header">
+          <h2 id="faq-title">Frequently Asked Questions</h2>
+          <p>
+            Pinpoint your audience with precision, ensuring your marketing
+            efforts reach those most likely to engage with your brand.
+          </p>
+        </header>
+
+        <div className="faq-list">
+          {[0, 1, 2].map((faqIndex) => {
+            const isOpen = openFaq === faqIndex
+
+            return (
+              <article className="faq-item" key={faqIndex}>
+                <button
+                  className={`faq-item__question${isOpen ? ' is-open' : ''}`}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${faqIndex}`}
+                  onClick={() => setOpenFaq(isOpen ? null : faqIndex)}
+                >
+                  <span>{faqQuestion}</span>
+                  <span className="faq-item__chevron" aria-hidden="true" />
+                </button>
+                {isOpen && (
+                  <div className="faq-item__answer" id={`faq-answer-${faqIndex}`}>
+                    <p>{faqAnswer}</p>
+                  </div>
+                )}
+              </article>
+            )
+          })}
+        </div>
+      </section>
+
+      <section
+        className="connect-section"
+        id="contact"
+        aria-labelledby="connect-title"
+      >
+        <img className="connect-section__glow-blue" src={peaceBlueGlow} alt="" />
+        <img className="connect-section__glow-coral" src={peaceCoralGlow} alt="" />
+
+        <header className="connect-section__header">
+          <h2 id="connect-title">Connect with Our Digital Marketing Experts</h2>
+          <p>
+            Reach Out for Tailored Strategies and Results-Driven Solutions.
+            <br />
+            Let&apos;s Elevate Your Online Presence Together
+          </p>
+        </header>
+
+        <form
+          className="connect-card"
+          onSubmit={(event) => {
+            event.preventDefault()
+            setContactSubmitted(true)
+          }}
+        >
+          <div className="connect-card__fields">
+            <div className="connect-card__inputs">
+              <div className="connect-field">
+                <label htmlFor="contact-name">Name</label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  placeholder="Enter your name"
+                  required
+                />
+              </div>
+
+              <div className="connect-field">
+                <label htmlFor="contact-phone">Phone</label>
+                <input
+                  id="contact-phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="Enter your Number"
+                  required
+                />
+              </div>
+
+              <div className="connect-field">
+                <label htmlFor="contact-email">Email</label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  placeholder="Enter your Total No of Vehicles:"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="connect-field connect-card__message">
+              <label htmlFor="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                placeholder="Enter your Message."
+              />
+            </div>
+          </div>
+
+          <button className="primary-button connect-card__submit" type="submit">
+            Get started
+          </button>
+
+          {contactSubmitted && (
+            <p className="connect-card__status" role="status">
+              Thank you! Our team will reach out shortly.
+            </p>
+          )}
+        </form>
+      </section>
+
+      <footer className="site-footer">
+        <div className="site-footer__panel">
+          <div className="site-footer__brand-column">
+            <a className="site-footer__brand" href="#home" aria-label="Osumare home">
+              <img src={osumareLogo} alt="Osumare" />
+            </a>
+            <p className="site-footer__description">
+              The best digital marketing agency in Pune with a proven track
+              record of consistently delivering quality service.
+            </p>
+
+            <div className="site-footer__details">
+              <h3>Address</h3>
+              <p>
+                Survey No. 43, Pathare Thube Nagar,
+                <br />
+                Road, Kharadi, Pune-14,
+                <br />
+                Maharashtra, India.
+              </p>
+
+              <h3>Contacts</h3>
+              <a href="mailto:hello@osumare.in">
+                <img src={emailIcon} alt="" />
+                hello@osumare.in
+              </a>
+              <a href="tel:+918459876226">
+                <img src={phoneIcon} alt="" />
+                +91 8459 8762 26
+              </a>
+            </div>
+          </div>
+
+          <nav className="site-footer__menu" aria-label="Footer">
+            <h2>Menu</h2>
+            {footerMenu.map((item) => (
+              <a href={item.href} key={item.label}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="site-footer__social">
+            <h2>Social</h2>
+            <div className="site-footer__social-icons">
+              {footerSocials.map((social) => (
+                <span key={social.label} aria-label={social.label}>
+                  <img src={social.icon} alt={social.label} />
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <p className="site-footer__copyright">
+          © 2023 Osumare. All rights reserved.
+        </p>
+      </footer>
     </main>
   )
 }
